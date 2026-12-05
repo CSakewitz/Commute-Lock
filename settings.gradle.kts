@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "CommuteLockHandoffTest"
+rootProject.name = "CommuteLock"
 include(":app")
