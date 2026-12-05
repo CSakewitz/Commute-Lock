@@ -32,7 +32,10 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("testRelease")
+            // Uses the test key when keystore/test-release.jks exists (it is not in git);
+            // otherwise falls back to the standard debug key so anyone can build.
+            signingConfig = if (rootProject.file("keystore/test-release.jks").exists())
+                signingConfigs.getByName("testRelease") else signingConfigs.getByName("debug")
         }
     }
     compileOptions {
